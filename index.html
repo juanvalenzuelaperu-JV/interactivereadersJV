@@ -139,6 +139,13 @@ button,input,select,textarea{font-family:inherit}
 .ai-chat-compose{display:flex;gap:8px;margin-top:14px}.ai-chat-compose textarea{min-width:0;flex:1;resize:vertical;min-height:64px;background:#081a2d;border:1px solid #244663;color:#e8f5ff;border-radius:10px;padding:10px}
 .ai-chat-compose button:disabled,.ai-studio-actions button:disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.5)}
 .ai-manuscript{width:100%;min-height:460px;resize:vertical;background:#f8fbff;color:#1d3348;border:1px solid #c9d8e6;border-radius:10px;padding:17px;font: .92rem/1.75 Georgia,serif}
+.ai-questions-preview{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.ai-question-card{padding:12px;border:1px solid rgba(112,177,226,.2);border-radius:10px;background:rgba(8,26,45,.62);color:#c8dced;font-size:.8rem}
+.ai-question-card strong{color:#8ed8ff}
+.ai-question-options{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:8px}
+.ai-question-options span{padding:6px 8px;border-radius:6px;background:rgba(255,255,255,.04)}
+.ai-question-options span.correct{border:1px solid rgba(34,197,94,.4);background:rgba(22,163,74,.12);color:#b8f2cc}
+
 .ai-studio-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px;padding:14px;border:1px solid rgba(112,177,226,.2);border-radius:14px;background:rgba(10,30,52,.78)}
 .ai-studio-actions .spacer{flex:1}
 .ai-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -427,7 +434,7 @@ button,input,select,textarea{font-family:inherit}
         </section>
         <section class="ai-work-panel manuscript-panel">
           <div class="ai-work-panel-head">📖 Manuscrito</div>
-          <div class="ai-work-panel-body"><div class="field"><label for="aiManuscript">Contenido del libro</label><textarea class="ai-manuscript" id="aiManuscript" placeholder="Aquí aparecerán la sinopsis, los capítulos y las revisiones del manuscrito..." oninput="markAIManuscriptDirty()"></textarea></div><p class="ai-status">Puedes editar el manuscrito. Los cambios se conservan en este proyecto, separado del Editor de Libros.</p></div>
+          <div class="ai-work-panel-body"><div class="field"><label for="aiManuscript">Contenido del libro</label><textarea class="ai-manuscript" id="aiManuscript" placeholder="Aquí aparecerán la sinopsis, los capítulos y las revisiones del manuscrito..." oninput="markAIManuscriptDirty()"></textarea></div><p class="ai-status">Puedes editar el manuscrito. Los cambios se conservan en este proyecto, separado del Editor de Libros.</p><div id="aiQuestionsPreview" class="ai-questions-preview"></div></div>
         </section>
       </div>
       <div class="ai-studio-actions">
@@ -725,6 +732,7 @@ function openAIWorkspace(project){
     '<div class="field"><label>Capítulos escritos</label><p style="color:#c2d9ec">'+((content.chapters||[]).length)+' / '+escapeHtml(project.chapters)+'</p></div>';
   document.getElementById('aiManuscript').value=content.manuscript||'';
   renderAIConversation();
+  renderAIQuestionsPreview();
   setAIStudioStatus('● Proyecto listo');
   const questions=Array.isArray(content.questions)?content.questions:[];
   document.getElementById('aiQuestionsButton').textContent=questions.length?'❓ Regenerar preguntas MCQ ('+questions.length+')':'❓ Crear preguntas MCQ';
@@ -767,6 +775,32 @@ function renderAIConversation(){
     log.appendChild(bubble);
   });
   log.scrollTop=log.scrollHeight;
+}
+function renderAIQuestionsPreview(){
+  const wrap=document.getElementById('aiQuestionsPreview');
+  if(!wrap)return;
+  const questions=aiStudioActiveDraft?.content?.questions||[];
+  if(!questions.length){wrap.innerHTML='';return;}
+  wrap.innerHTML='<div class="ai-work-panel-head">❓ Preguntas de comprensión ('+questions.length+')</div>';
+  questions.forEach((question,index)=>{
+    const card=document.createElement('article');card.className='ai-question-card';
+    const heading=document.createElement('div');
+    const strong=document.createElement('strong');
+    strong.textContent='Pregunta '+(index+1)+' · Capítulo '+(question.chapter||'—')+' · '+(question.type==='inferential'?'Inferencial':'Literal');
+    heading.appendChild(strong);card.appendChild(heading);
+    const prompt=document.createElement('p');prompt.textContent=question.question||'';prompt.style.marginTop='7px';card.appendChild(prompt);
+    const options=document.createElement('div');options.className='ai-question-options';
+    ['A','B','C','D'].forEach(letter=>{
+      const option=document.createElement('span');
+      option.textContent=letter+'. '+(question.options?.[letter]||'');
+      if(question.correct===letter)option.classList.add('correct');
+      options.appendChild(option);
+    });
+    card.appendChild(options);
+    const explanation=document.createElement('p');explanation.textContent='Respuesta correcta: '+(question.correct||'—')+'. '+(question.explanation||'');
+    explanation.style.marginTop='8px';explanation.style.color='#9fc3df';card.appendChild(explanation);
+    wrap.appendChild(card);
+  });
 }
 function markAIManuscriptDirty(){
   setAIStudioStatus('● Cambios pendientes de guardar');
@@ -841,6 +875,7 @@ async function generateAIQuestions(){
     await callAIStudio('questions');
     const questions=aiStudioActiveDraft.content.questions||[];
     button.textContent='❓ Regenerar preguntas MCQ ('+questions.length+')';
+    renderAIQuestionsPreview();
     setAIStudioStatus('● '+questions.length+' preguntas generadas y guardadas');
     toast(questions.length+' preguntas MCQ guardadas');
   }catch(error){console.error(error);setAIStudioStatus('● '+error.message,true);toast(error.message,'error');}
