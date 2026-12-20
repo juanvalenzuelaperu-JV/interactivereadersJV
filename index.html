@@ -106,6 +106,47 @@ button,input,select,textarea{font-family:inherit}
 .next-read-bg { background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%); }
 .my-books-bg { background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); }
 
+/* === AI BOOK STUDIO === */
+#viewAIStudio{background:#071426;color:#eaf4ff;overflow-y:auto;padding:0;align-items:stretch}
+.ai-studio-shell{width:100%;min-height:100%;background:radial-gradient(circle at 50% -20%,rgba(0,130,220,.22),transparent 42%),linear-gradient(145deg,#071426,#0b1e35 60%,#071426)}
+.ai-studio-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 30px;border-bottom:1px solid rgba(111,190,255,.2);background:rgba(5,18,34,.82);position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.ai-studio-brand{display:flex;align-items:center;gap:13px}.ai-studio-mark{width:42px;height:42px;border:1px solid #35b9ff;border-radius:13px;display:grid;place-items:center;color:#72d2ff;font-size:1.35rem;box-shadow:0 0 22px rgba(31,166,255,.2)}
+.ai-studio-brand h1{font-size:1.15rem;letter-spacing:.12em;color:#f4faff}.ai-studio-brand p{font-size:.72rem;color:#8eabc8;letter-spacing:.04em}
+.ai-studio-top-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ai-studio-top .btn-ghost{color:#d5eaff;border-color:rgba(140,195,240,.25)}
+.ai-studio-content{max-width:1440px;width:100%;margin:0 auto;padding:34px 30px 50px}
+.ai-studio-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:24px}
+.ai-studio-heading h2{font-size:1.8rem;color:#f3f9ff;margin-bottom:5px}.ai-studio-heading p{color:#91abc7;font-size:.92rem}
+.ai-studio-primary{background:linear-gradient(120deg,#0879c9,#16a9e8);color:#fff;border:1px solid rgba(112,213,255,.45);box-shadow:0 8px 24px rgba(0,130,220,.2)}
+.ai-studio-primary:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.ai-studio-notice{border:1px solid rgba(72,176,255,.24);background:rgba(16,72,112,.2);color:#a9c8e5;padding:12px 15px;border-radius:12px;font-size:.8rem;margin-bottom:24px}
+.ai-project-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.ai-project-card{border:1px solid rgba(112,177,226,.2);background:linear-gradient(145deg,rgba(19,48,76,.88),rgba(10,29,50,.94));border-radius:16px;padding:20px;min-height:190px;display:flex;flex-direction:column;gap:10px;box-shadow:0 12px 30px rgba(0,0,0,.16)}
+.ai-project-card h3{font-size:1rem;color:#eaf6ff}.ai-project-card p{font-size:.8rem;color:#8eabc8;flex:1}
+.ai-project-card .ai-project-icon{font-size:1.8rem;color:#69caff}
+.ai-project-card .meta-pill{align-self:flex-start;background:rgba(44,150,220,.14);color:#8dd8ff;margin:0}
+.ai-project-empty{grid-column:1/-1;text-align:center;padding:55px 20px;border:1px dashed rgba(123,183,226,.3);border-radius:18px;color:#8eabc8;background:rgba(13,39,65,.28)}
+.ai-project-empty .empty-symbol{font-size:2.6rem;margin-bottom:12px;color:#5fc4ff}
+.ai-workspace{display:grid;grid-template-columns:minmax(220px,.78fr) minmax(280px,1.1fr) minmax(300px,1.25fr);gap:14px;align-items:stretch}
+.ai-work-panel{border:1px solid rgba(112,177,226,.2);background:rgba(10,30,52,.9);border-radius:15px;overflow:hidden;min-width:0;box-shadow:0 12px 28px rgba(0,0,0,.14)}
+.ai-work-panel-head{padding:13px 15px;background:rgba(21,74,112,.38);border-bottom:1px solid rgba(112,177,226,.16);font-size:.78rem;font-weight:800;letter-spacing:.1em;color:#8ed8ff;text-transform:uppercase}
+.ai-work-panel-body{padding:16px}.ai-work-panel .field label{color:#8faecc}.ai-work-panel .field input,.ai-work-panel .field select,.ai-work-panel .field textarea{background:#081a2d;border-color:#244663;color:#e8f5ff}
+.ai-work-panel .field input::placeholder,.ai-work-panel .field textarea::placeholder{color:#6685a3}
+.ai-chat-log{min-height:310px;display:flex;flex-direction:column;gap:12px}
+.ai-chat-intro{border:1px solid rgba(63,164,230,.2);background:rgba(23,85,130,.18);padding:13px;border-radius:12px;color:#b9d7ef;font-size:.83rem}
+.ai-chat-bubble{padding:12px 13px;border-radius:12px;font-size:.82rem;line-height:1.55;background:rgba(255,255,255,.045);color:#c5d9eb}
+.ai-chat-bubble.user{align-self:flex-end;background:rgba(13,119,190,.22);border:1px solid rgba(64,173,239,.18)}
+.ai-chat-compose{display:flex;gap:8px;margin-top:14px}.ai-chat-compose textarea{min-width:0;flex:1;resize:vertical;min-height:64px;background:#081a2d;border:1px solid #244663;color:#e8f5ff;border-radius:10px;padding:10px}
+.ai-chat-compose button:disabled,.ai-studio-actions button:disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.5)}
+.ai-manuscript{width:100%;min-height:460px;resize:vertical;background:#f8fbff;color:#1d3348;border:1px solid #c9d8e6;border-radius:10px;padding:17px;font: .92rem/1.75 Georgia,serif}
+.ai-studio-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px;padding:14px;border:1px solid rgba(112,177,226,.2);border-radius:14px;background:rgba(10,30,52,.78)}
+.ai-studio-actions .spacer{flex:1}
+.ai-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ai-back-link{color:#9bc9e9;background:none;border:0;cursor:pointer;font-weight:700}
+.ai-status{font-size:.73rem;color:#7da5c7}
+@media(max-width:1050px){.ai-workspace{grid-template-columns:1fr 1fr}.ai-work-panel.manuscript-panel{grid-column:1/-1}}
+@media(max-width:700px){.ai-studio-top{padding:14px 16px;align-items:flex-start}.ai-studio-content{padding:24px 15px}.ai-studio-heading{align-items:flex-start;flex-direction:column}.ai-workspace{grid-template-columns:1fr}.ai-work-panel.manuscript-panel{grid-column:auto}.ai-form-grid{grid-template-columns:1fr}.ai-studio-brand h1{font-size:.92rem}}
+
 /* === APP PRINCIPAL (EDITOR) === */
 #appContainer { display: none; }
 .topbar{background:var(--blanco);border-bottom:1px solid var(--borde);position:sticky;top:0;z-index:50;box-shadow:0 1px 8px rgba(0,0,0,.04)}
@@ -306,11 +347,11 @@ button,input,select,textarea{font-family:inherit}
   </div>
 
   <div class="dashboard-grid">
-    <div class="dash-card next-read-bg" style="opacity:.78; cursor:default;" aria-disabled="true">
+    <div class="dash-card next-read-bg" onclick="openAIStudio()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openAIStudio()}">
       <div class="book-icon-img">✨</div>
       <h2>AI Book Studio</h2>
-      <p>Creación y desarrollo de libros con inteligencia artificial.</p>
-      <span class="meta-pill draft">Próximamente</span>
+      <p>Desarrolla historias, capítulos y actividades con asistencia de IA.</p>
+      <span class="meta-pill draft">Abrir estudio</span>
     </div>
 
     <div class="dash-card my-books-bg" onclick="navigate('appContainer', 'List')">
@@ -318,6 +359,84 @@ button,input,select,textarea{font-family:inherit}
       <h2>Editor de Libros</h2>
       <p>Crea, edita y publica tus libros interactivos.</p>
     </div>
+  </div>
+</div>
+
+<div class="fullscreen-view" id="viewAIStudio">
+  <div class="ai-studio-shell">
+    <header class="ai-studio-top">
+      <div class="ai-studio-brand">
+        <div class="ai-studio-mark">✦</div>
+        <div><h1>AI BOOK STUDIO</h1><p>CREATIVE WRITING WORKSPACE</p></div>
+      </div>
+      <div class="ai-studio-top-actions">
+        <span class="ai-status" id="aiStudioStatus">Interfaz inicial · conexión IA pendiente</span>
+        <button class="btn btn-ghost btn-mini" type="button" onclick="navigate('viewCreatorHub')">← Tablero Creador</button>
+      </div>
+    </header>
+    <section class="ai-studio-content" id="aiProjectsScreen">
+      <div class="ai-studio-heading">
+        <div><h2>Mis proyectos</h2><p>Un espacio independiente para cada historia que desarrolles.</p></div>
+        <button class="btn ai-studio-primary" type="button" onclick="showAIProjectForm()">＋ Nuevo proyecto</button>
+      </div>
+      <div class="ai-studio-notice">Esta primera etapa incorpora la interfaz y la navegación. El almacenamiento permanente y la conexión con la IA se habilitarán en las siguientes etapas; los borradores de esta vista todavía no se guardan en Supabase.</div>
+      <div class="ai-project-grid" id="aiProjectsGrid">
+        <div class="ai-project-empty"><div class="empty-symbol">✧</div><h3>Aún no tienes proyectos</h3><p>Comienza una nueva historia y construye tu próxima lectura.</p></div>
+      </div>
+    </section>
+    <section class="ai-studio-content" id="aiProjectFormScreen" style="display:none">
+      <button class="ai-back-link" type="button" onclick="showAIProjects()">← Mis proyectos</button>
+      <div class="ai-studio-heading" style="margin-top:18px"><div><h2>Nuevo proyecto</h2><p>Define los elementos iniciales de tu libro.</p></div></div>
+      <div class="ai-work-panel" style="max-width:850px">
+        <div class="ai-work-panel-head">✦ Datos iniciales de la historia</div>
+        <div class="ai-work-panel-body">
+          <div class="field"><label for="aiProjectTitle">Nombre del proyecto</label><input id="aiProjectTitle" type="text" placeholder="Ej. The Secret of the Blue Forest"></div>
+          <div class="field"><label for="aiProjectTheme">Idea o tema principal</label><textarea id="aiProjectTheme" placeholder="Describe brevemente la historia que te gustaría desarrollar..."></textarea></div>
+          <div class="ai-form-grid">
+            <div class="field"><label for="aiProjectLevel">Nivel de inglés</label><select id="aiProjectLevel"><option value="A1">A1 · Beginner</option><option value="A2">A2 · Elementary</option><option value="B1" selected>B1 · Intermediate</option><option value="B2">B2 · Upper Intermediate</option><option value="C1">C1 · Advanced</option></select></div>
+            <div class="field"><label for="aiProjectChapters">Número de capítulos</label><select id="aiProjectChapters"><option>3</option><option selected>5</option><option>8</option><option>10</option><option>12</option></select></div>
+            <div class="field"><label for="aiProjectStyle">Estilo narrativo</label><select id="aiProjectStyle"><option>Adventure</option><option>Mystery</option><option>Fantasy</option><option>Realistic fiction</option><option>Historical fiction</option><option>Science fiction</option><option>Comedy</option></select></div>
+            <div class="field"><label for="aiProjectCharacters">Personajes principales</label><input id="aiProjectCharacters" type="text" placeholder="Nombres o descripción (opcional)"></div>
+          </div>
+          <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap"><button class="btn btn-ghost" type="button" onclick="showAIProjects()">Cancelar</button><button class="btn ai-studio-primary" type="button" onclick="createAIProjectDraft()">Crear espacio de trabajo →</button></div>
+        </div>
+      </div>
+    </section>
+    <section class="ai-studio-content" id="aiWorkspaceScreen" style="display:none">
+      <button class="ai-back-link" type="button" onclick="showAIProjects()">← Mis proyectos</button>
+      <div class="ai-studio-heading" style="margin-top:18px">
+        <div><h2 id="aiWorkspaceTitle">Nuevo proyecto</h2><p id="aiWorkspaceMeta">Borrador de sesión · aún no guardado</p></div>
+        <span class="ai-status">● Prototipo de interfaz</span>
+      </div>
+      <div class="ai-workspace">
+        <section class="ai-work-panel">
+          <div class="ai-work-panel-head">⚙ Configuración</div>
+          <div class="ai-work-panel-body" id="aiWorkspaceConfig"></div>
+        </section>
+        <section class="ai-work-panel">
+          <div class="ai-work-panel-head">✦ Conversación con IA</div>
+          <div class="ai-work-panel-body">
+            <div class="ai-chat-log">
+              <div class="ai-chat-intro"><strong>AI Writing Assistant</strong><br>En esta área podrás conversar con la IA para desarrollar la trama, revisar capítulos, enriquecer el vocabulario y crear preguntas de comprensión.</div>
+              <div class="ai-chat-bubble">Cuando se conecte el servicio, aquí aparecerán las propuestas de la IA y el historial de esta conversación.</div>
+            </div>
+            <div class="ai-chat-compose"><textarea placeholder="Escribe una instrucción para la IA..." disabled></textarea><button class="btn ai-studio-primary" type="button" disabled>Enviar</button></div>
+            <p class="ai-status" style="margin-top:8px">La generación estará disponible después de configurar el servicio seguro.</p>
+          </div>
+        </section>
+        <section class="ai-work-panel manuscript-panel">
+          <div class="ai-work-panel-head">📖 Manuscrito</div>
+          <div class="ai-work-panel-body"><div class="field"><label>Contenido del libro</label><textarea class="ai-manuscript" placeholder="Aquí aparecerán la sinopsis, los capítulos y las revisiones del manuscrito..." disabled></textarea></div><p class="ai-status">El manuscrito será editable y permanecerá separado de los libros del Editor hasta que decidas transferirlo.</p></div>
+        </section>
+      </div>
+      <div class="ai-studio-actions">
+        <button class="btn btn-ghost btn-mini" type="button" disabled>💾 Guardar proyecto</button>
+        <button class="btn btn-ghost btn-mini" type="button" disabled>✦ Generar capítulo</button>
+        <button class="btn btn-ghost btn-mini" type="button" disabled>❓ Crear preguntas MCQ</button>
+        <span class="spacer"></span>
+        <button class="btn btn-verde btn-mini" type="button" disabled>Transferir al Editor →</button>
+      </div>
+    </section>
   </div>
 </div>
 
@@ -507,6 +626,64 @@ window.addEventListener('popstate', (e) => {
 
 if (!history.state) history.replaceState({ viewId: 'viewWelcome', subview: null }, '', '#viewWelcome');
 else navigate(history.state.viewId, history.state.subview, false);
+
+// === AI BOOK STUDIO: INTERFAZ INICIAL (ETAPA 2.1) ===
+let aiStudioDrafts = [];
+let aiStudioActiveDraft = null;
+
+function openAIStudio(){
+  showAIProjects();
+  navigate('viewAIStudio');
+}
+function showAIProjects(){
+  document.getElementById('aiProjectsScreen').style.display='block';
+  document.getElementById('aiProjectFormScreen').style.display='none';
+  document.getElementById('aiWorkspaceScreen').style.display='none';
+  renderAIProjectDrafts();
+}
+function showAIProjectForm(){
+  document.getElementById('aiProjectsScreen').style.display='none';
+  document.getElementById('aiProjectFormScreen').style.display='block';
+  document.getElementById('aiWorkspaceScreen').style.display='none';
+}
+function createAIProjectDraft(){
+  const title=document.getElementById('aiProjectTitle').value.trim();
+  const theme=document.getElementById('aiProjectTheme').value.trim();
+  if(!title){toast('Escribe un nombre para el proyecto','error');document.getElementById('aiProjectTitle').focus();return;}
+  if(!theme){toast('Describe la idea principal de la historia','error');document.getElementById('aiProjectTheme').focus();return;}
+  aiStudioActiveDraft={
+    id:'ai_'+Date.now().toString(36),
+    title,theme,
+    level:document.getElementById('aiProjectLevel').value,
+    chapters:document.getElementById('aiProjectChapters').value,
+    style:document.getElementById('aiProjectStyle').value,
+    characters:document.getElementById('aiProjectCharacters').value.trim()
+  };
+  if(!aiStudioDrafts.some(p=>p.id===aiStudioActiveDraft.id))aiStudioDrafts.unshift(aiStudioActiveDraft);
+  openAIWorkspace(aiStudioActiveDraft);
+}
+function openAIWorkspace(project){
+  aiStudioActiveDraft=project;
+  document.getElementById('aiProjectsScreen').style.display='none';
+  document.getElementById('aiProjectFormScreen').style.display='none';
+  document.getElementById('aiWorkspaceScreen').style.display='block';
+  document.getElementById('aiWorkspaceTitle').textContent=project.title;
+  document.getElementById('aiWorkspaceMeta').textContent=project.level+' · '+project.chapters+' capítulos previstos · Borrador temporal de esta sesión';
+  document.getElementById('aiWorkspaceConfig').innerHTML=
+    '<div class="field"><label>Idea principal</label><p style="color:#c2d9ec;font-size:.84rem;line-height:1.6">'+escapeHtml(project.theme)+'</p></div>'+
+    '<div class="field"><label>Nivel de inglés</label><p style="color:#c2d9ec">'+escapeHtml(project.level)+'</p></div>'+
+    '<div class="field"><label>Capítulos</label><p style="color:#c2d9ec">'+escapeHtml(project.chapters)+'</p></div>'+
+    '<div class="field"><label>Estilo</label><p style="color:#c2d9ec">'+escapeHtml(project.style)+'</p></div>'+
+    '<div class="field"><label>Personajes</label><p style="color:#c2d9ec">'+escapeHtml(project.characters||'Por definir')+'</p></div>';
+}
+function renderAIProjectDrafts(){
+  const grid=document.getElementById('aiProjectsGrid');
+  if(!aiStudioDrafts.length){
+    grid.innerHTML='<div class="ai-project-empty"><div class="empty-symbol">✧</div><h3>Aún no tienes proyectos</h3><p>Comienza una nueva historia y construye tu próxima lectura.</p></div>';
+    return;
+  }
+  grid.innerHTML=aiStudioDrafts.map((p,i)=>'<article class="ai-project-card"><div class="ai-project-icon">📘</div><h3>'+escapeHtml(p.title)+'</h3><p>'+escapeHtml(p.theme)+'</p><span class="meta-pill">Borrador temporal · '+escapeHtml(p.level)+'</span><button class="btn btn-ghost btn-mini" type="button" onclick="openAIWorkspace(aiStudioDrafts['+i+'])">Abrir proyecto →</button></article>').join('');
+}
 
 // === CARRUSEL Y BÚSQUEDA ===
 const defaultSlides = [
