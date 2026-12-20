@@ -290,9 +290,8 @@ button,input,select,textarea{font-family:inherit}
 <div class="modal-overlay" id="adminLoginModal">
   <div class="modal">
     <h3>Acceso Creador</h3>
-    <p style="font-size: 0.8rem; margin-bottom: 15px; opacity: 0.7;">Ingresa tus credenciales para ir a tu tablero de cuentos.</p>
-    <input type="email" id="adminEmail" placeholder="Correo electrónico">
-    <input type="password" id="adminPass" placeholder="Contraseña">
+    <p style="font-size: 0.8rem; margin-bottom: 15px; opacity: 0.7;">Ingresa tu clave para acceder al Tablero Creador.</p>
+    <input type="password" id="adminPass" placeholder="Clave de acceso" autocomplete="current-password">
     <div style="display: flex; gap: 10px; margin-top: 10px;">
       <button class="btn btn-ghost" style="flex:1; color: white; border-color: rgba(255,255,255,0.2);" onclick="document.getElementById('adminLoginModal').classList.remove('show')">Cancelar</button>
       <button class="btn btn-azul" style="flex:1;" onclick="adminLogin()">Entrar</button>
@@ -722,18 +721,18 @@ function startStudentReading(bookId) {
 // === LÓGICA DE ACCESO ADMIN ===
 function openAdminLoginModal() {
   document.getElementById('adminLoginModal').classList.add('show');
-  document.getElementById('adminEmail').focus();
+  document.getElementById('adminPass').focus();
 }
 
 function adminLogin() {
-  const email = document.getElementById('adminEmail').value;
-  const pass = document.getElementById('adminPass').value;
-  if (email === 'profesor@reader.com' && pass === '123456') {
+  const pass = document.getElementById('adminPass').value.trim();
+  if (pass === 'jesus') {
     document.getElementById('adminLoginModal').classList.remove('show');
+    document.getElementById('adminPass').value = '';
     toast('Bienvenido a tu Tablero Creador');
-    navigate('appContainer', 'List'); 
+    navigate('appContainer', 'List');
   } else {
-    toast('Credenciales incorrectas', 'error');
+    toast('Clave incorrecta', 'error');
   }
 }
 
