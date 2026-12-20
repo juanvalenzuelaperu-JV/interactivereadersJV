@@ -137,6 +137,9 @@ Deno.serve(async (req: Request) => {
       maxOutputTokens = 1600;
     } else if (action === "chapter") {
       const chapters = Array.isArray(content.chapters) ? content.chapters : [];
+      if (chapters.length >= Number(project.chapter_count)) {
+        return jsonResponse({ error: "Ya se alcanzó el número de capítulos previsto para este proyecto." }, 400);
+      }
       input =
         "Write chapter " + (chapters.length + 1) + " of " + project.title + ".\n\n" +
         "Existing chapters for continuity (do not repeat):\n" +
