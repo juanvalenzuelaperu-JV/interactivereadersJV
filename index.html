@@ -408,7 +408,7 @@ button,input,select,textarea{font-family:inherit}
       <button class="ai-back-link" type="button" onclick="showAIProjects()">← Mis proyectos</button>
       <div class="ai-studio-heading" style="margin-top:18px">
         <div><h2 id="aiWorkspaceTitle">Nuevo proyecto</h2><p id="aiWorkspaceMeta">Borrador de sesión · aún no guardado</p></div>
-        <span class="ai-status">● Prototipo de interfaz</span>
+        <span class="ai-status" id="aiWorkspaceStatus">● Servicio pendiente de configuración</span>
       </div>
       <div class="ai-workspace">
         <section class="ai-work-panel">
@@ -418,25 +418,24 @@ button,input,select,textarea{font-family:inherit}
         <section class="ai-work-panel">
           <div class="ai-work-panel-head">✦ Conversación con IA</div>
           <div class="ai-work-panel-body">
-            <div class="ai-chat-log">
-              <div class="ai-chat-intro"><strong>AI Writing Assistant</strong><br>En esta área podrás conversar con la IA para desarrollar la trama, revisar capítulos, enriquecer el vocabulario y crear preguntas de comprensión.</div>
-              <div class="ai-chat-bubble">Cuando se conecte el servicio, aquí aparecerán las propuestas de la IA y el historial de esta conversación.</div>
+            <div class="ai-chat-log" id="aiChatLog">
+              <div class="ai-chat-intro"><strong>AI Writing Assistant</strong><br>Desarrolla la trama, define personajes, conversa sobre los cambios y construye tu libro paso a paso.</div>
             </div>
-            <div class="ai-chat-compose"><textarea placeholder="Escribe una instrucción para la IA..." disabled></textarea><button class="btn ai-studio-primary" type="button" disabled>Enviar</button></div>
-            <p class="ai-status" style="margin-top:8px">La generación estará disponible después de configurar el servicio seguro.</p>
+            <div class="ai-chat-compose"><textarea id="aiChatInput" placeholder="Escribe una instrucción para la IA..." maxlength="5000"></textarea><button class="btn ai-studio-primary" id="aiSendButton" type="button" onclick="sendAIMessage()">Enviar</button></div>
+            <p class="ai-status" id="aiChatStatus" style="margin-top:8px">La conversación se guardará dentro de este proyecto.</p>
           </div>
         </section>
         <section class="ai-work-panel manuscript-panel">
           <div class="ai-work-panel-head">📖 Manuscrito</div>
-          <div class="ai-work-panel-body"><div class="field"><label>Contenido del libro</label><textarea class="ai-manuscript" placeholder="Aquí aparecerán la sinopsis, los capítulos y las revisiones del manuscrito..." disabled></textarea></div><p class="ai-status">El manuscrito será editable y permanecerá separado de los libros del Editor hasta que decidas transferirlo.</p></div>
+          <div class="ai-work-panel-body"><div class="field"><label for="aiManuscript">Contenido del libro</label><textarea class="ai-manuscript" id="aiManuscript" placeholder="Aquí aparecerán la sinopsis, los capítulos y las revisiones del manuscrito..." oninput="markAIManuscriptDirty()"></textarea></div><p class="ai-status">Puedes editar el manuscrito. Los cambios se conservan en este proyecto, separado del Editor de Libros.</p></div>
         </section>
       </div>
       <div class="ai-studio-actions">
-        <button class="btn btn-ghost btn-mini" type="button" disabled>💾 Guardar proyecto</button>
-        <button class="btn btn-ghost btn-mini" type="button" disabled>✦ Generar capítulo</button>
-        <button class="btn btn-ghost btn-mini" type="button" disabled>❓ Crear preguntas MCQ</button>
+        <button class="btn btn-ghost btn-mini" id="aiSaveButton" type="button" onclick="saveAIWorkspace()">💾 Guardar proyecto</button>
+        <button class="btn btn-ghost btn-mini" id="aiChapterButton" type="button" onclick="generateAIChapter()">✦ Generar capítulo</button>
+        <button class="btn btn-ghost btn-mini" id="aiQuestionsButton" type="button" onclick="generateAIQuestions()">❓ Crear preguntas MCQ</button>
         <span class="spacer"></span>
-        <button class="btn btn-verde btn-mini" type="button" disabled>Transferir al Editor →</button>
+        <button class="btn btn-verde btn-mini" type="button" disabled title="Se habilitará en la siguiente etapa">Transferir al Editor →</button>
       </div>
     </section>
   </div>
@@ -711,6 +710,7 @@ async function createAIProjectDraft(){
 }
 function openAIWorkspace(project){
   aiStudioActiveDraft=project;
+  const content=project.content||{};
   document.getElementById('aiProjectsScreen').style.display='none';
   document.getElementById('aiProjectFormScreen').style.display='none';
   document.getElementById('aiWorkspaceScreen').style.display='block';
@@ -721,7 +721,13 @@ function openAIWorkspace(project){
     '<div class="field"><label>Nivel de inglés</label><p style="color:#c2d9ec">'+escapeHtml(project.level)+'</p></div>'+
     '<div class="field"><label>Capítulos</label><p style="color:#c2d9ec">'+escapeHtml(project.chapters)+'</p></div>'+
     '<div class="field"><label>Estilo</label><p style="color:#c2d9ec">'+escapeHtml(project.style)+'</p></div>'+
-    '<div class="field"><label>Personajes</label><p style="color:#c2d9ec">'+escapeHtml(project.characters||'Por definir')+'</p></div>';
+    '<div class="field"><label>Personajes</label><p style="color:#c2d9ec">'+escapeHtml(project.characters||'Por definir')+'</p></div>'+
+    '<div class="field"><label>Capítulos escritos</label><p style="color:#c2d9ec">'+((content.chapters||[]).length)+' / '+escapeHtml(project.chapters)+'</p></div>';
+  document.getElementById('aiManuscript').value=content.manuscript||'';
+  renderAIConversation();
+  setAIStudioStatus('● Proyecto listo');
+  const questions=Array.isArray(content.questions)?content.questions:[];
+  document.getElementById('aiQuestionsButton').textContent=questions.length?'❓ Regenerar preguntas MCQ ('+questions.length+')':'❓ Crear preguntas MCQ';
 }
 function renderAIProjectDrafts(){
   const grid=document.getElementById('aiProjectsGrid');
@@ -740,6 +746,111 @@ async function deleteAIProject(projectId){
   if(aiStudioActiveDraft?.id===projectId)aiStudioActiveDraft=null;
   showAIProjects();toast('Proyecto eliminado');
 }
+
+
+function setAIStudioStatus(message,isError=false){
+  const status=document.getElementById('aiWorkspaceStatus');
+  if(status){status.textContent=message;status.style.color=isError?'#ff9b9b':'#7da5c7';}
+  const chatStatus=document.getElementById('aiChatStatus');
+  if(chatStatus){chatStatus.textContent=message;chatStatus.style.color=isError?'#ff9b9b':'#7da5c7';}
+}
+function renderAIConversation(){
+  const log=document.getElementById('aiChatLog');
+  if(!log)return;
+  const intro='<div class="ai-chat-intro"><strong>AI Writing Assistant</strong><br>Desarrolla la trama, define personajes, conversa sobre los cambios y construye tu libro paso a paso.</div>';
+  log.innerHTML=intro;
+  const entries=aiStudioActiveDraft?.conversation||[];
+  entries.forEach(entry=>{
+    const bubble=document.createElement('div');
+    bubble.className='ai-chat-bubble'+(entry.role==='user'?' user':'');
+    bubble.textContent=entry.content||'';
+    log.appendChild(bubble);
+  });
+  log.scrollTop=log.scrollHeight;
+}
+function markAIManuscriptDirty(){
+  setAIStudioStatus('● Cambios pendientes de guardar');
+}
+async function saveAIWorkspace(){
+  const project=aiStudioActiveDraft;
+  if(!project){toast('No hay un proyecto abierto','error');return;}
+  const content={...(project.content||{}),manuscript:document.getElementById('aiManuscript').value};
+  setAIStudioStatus('Guardando proyecto…');
+  const {data,error}=await supabaseClient.from('ai_book_projects')
+    .update({content,conversation:project.conversation||[],updated_at:new Date().toISOString()})
+    .eq('id',project.id).select('*').single();
+  if(error){console.error(error);setAIStudioStatus('● No se pudo guardar',true);toast('No se pudo guardar el proyecto','error');return;}
+  project.content=data.content||content;
+  project.conversation=data.conversation||project.conversation||[];
+  project.updatedAt=data.updated_at;
+  setAIStudioStatus('● Proyecto guardado');
+  toast('Proyecto guardado');
+}
+async function callAIStudio(action,message=''){
+  const project=aiStudioActiveDraft;
+  if(!project||!creatorAuthSession)throw new Error('Inicia sesión y abre un proyecto para continuar.');
+  const {data,error}=await supabaseClient.functions.invoke('ai-book-studio',{
+    body:{projectId:project.id,action,message}
+  });
+  if(error){
+    let detail=error.message||'No se pudo conectar con el servicio de IA.';
+    try{if(error.context?.json){const body=await error.context.json();if(body.error)detail=body.error;}}catch(_){}
+    throw new Error(detail);
+  }
+  if(!data?.ok)throw new Error(data?.error||'La IA no pudo completar la solicitud.');
+  project.content=data.content||project.content||{};
+  project.conversation=data.conversation||project.conversation||[];
+  project.updatedAt=data.updatedAt||project.updatedAt;
+  return data;
+}
+async function sendAIMessage(){
+  const input=document.getElementById('aiChatInput');
+  const button=document.getElementById('aiSendButton');
+  const message=input.value.trim();
+  if(!message){input.focus();return;}
+  if(message.length>5000){toast('El mensaje supera el límite de 5,000 caracteres','error');return;}
+  button.disabled=true;input.disabled=true;setAIStudioStatus('✦ La IA está preparando una respuesta…');
+  try{
+    await callAIStudio('chat',message);
+    input.value='';
+    renderAIConversation();
+    setAIStudioStatus('● Conversación guardada');
+  }catch(error){console.error(error);setAIStudioStatus('● '+error.message,true);toast(error.message,'error');}
+  finally{button.disabled=false;input.disabled=false;input.focus();}
+}
+async function generateAIChapter(){
+  const button=document.getElementById('aiChapterButton');
+  if(!aiStudioActiveDraft)return;
+  button.disabled=true;setAIStudioStatus('✦ Escribiendo el siguiente capítulo…');
+  try{
+    await callAIStudio('chapter');
+    document.getElementById('aiManuscript').value=aiStudioActiveDraft.content.manuscript||'';
+    const count=(aiStudioActiveDraft.content.chapters||[]).length;
+    const total=Number(aiStudioActiveDraft.chapters)||0;
+    document.getElementById('aiWorkspaceConfig').querySelector('.field:last-child p').textContent=count+' / '+total;
+    setAIStudioStatus('● Capítulo '+count+' generado y guardado');
+    toast('Capítulo generado y guardado');
+  }catch(error){console.error(error);setAIStudioStatus('● '+error.message,true);toast(error.message,'error');}
+  finally{button.disabled=false;}
+}
+async function generateAIQuestions(){
+  const button=document.getElementById('aiQuestionsButton');
+  if(!aiStudioActiveDraft)return;
+  button.disabled=true;setAIStudioStatus('✦ Creando preguntas de comprensión…');
+  try{
+    await callAIStudio('questions');
+    const questions=aiStudioActiveDraft.content.questions||[];
+    button.textContent='❓ Regenerar preguntas MCQ ('+questions.length+')';
+    setAIStudioStatus('● '+questions.length+' preguntas generadas y guardadas');
+    toast(questions.length+' preguntas MCQ guardadas');
+  }catch(error){console.error(error);setAIStudioStatus('● '+error.message,true);toast(error.message,'error');}
+  finally{button.disabled=false;}
+}
+document.addEventListener('keydown',event=>{
+  if(event.key==='Enter'&&!event.shiftKey&&event.target?.id==='aiChatInput'){
+    event.preventDefault();sendAIMessage();
+  }
+});
 
 // === CARRUSEL Y BÚSQUEDA ===
 const defaultSlides = [
