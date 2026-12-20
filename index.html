@@ -93,8 +93,8 @@ button,input,select,textarea{font-family:inherit}
 #adminLoginModal input:focus { outline: none; border-color: var(--acento); }
 #adminLoginModal input::placeholder { color: rgba(255,255,255,0.5); }
 
-/* 3. Dashboard */
-#viewDashboard { background: var(--fondo); padding: 40px; align-items: center; position: relative; overflow-y: auto; }
+/* 3. Tablero Creador */
+#viewCreatorHub { background: var(--fondo); padding: 40px; align-items: center; position: relative; overflow-y: auto; }
 .dashboard-header { text-align: center; margin-bottom: 40px; margin-top: 40px; }
 .dashboard-header h1 { color: var(--azul); font-size: 2.2rem; font-weight: 800; }
 .dashboard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; width: 100%; max-width: 1000px; }
@@ -299,19 +299,24 @@ button,input,select,textarea{font-family:inherit}
   </div>
 </div>
 
-<div class="fullscreen-view" id="viewDashboard">
+<div class="fullscreen-view" id="viewCreatorHub">
   <div class="dashboard-header">
-    <h1>¡Hola, Profesor!</h1>
-    <p>¿Qué te gustaría hacer hoy?</p>
+    <h1>Tablero Creador</h1>
+    <p>Tu espacio de creación y publicación de libros interactivos.</p>
   </div>
+
   <div class="dashboard-grid">
-    <div class="dash-card next-read-bg" onclick="alert('Aquí iría la vista del alumno.')">
-      <div class="book-icon-img">📖</div>
-      <h2>Mi próxima lectura</h2>
+    <div class="dash-card next-read-bg" style="opacity:.78; cursor:default;" aria-disabled="true">
+      <div class="book-icon-img">✨</div>
+      <h2>AI Book Studio</h2>
+      <p>Creación y desarrollo de libros con inteligencia artificial.</p>
+      <span class="meta-pill draft">Próximamente</span>
     </div>
+
     <div class="dash-card my-books-bg" onclick="navigate('appContainer', 'List')">
       <div class="book-icon-img">📚</div>
-      <h2>Mis Libros</h2>
+      <h2>Editor de Libros</h2>
+      <p>Crea, edita y publica tus libros interactivos.</p>
     </div>
   </div>
 </div>
@@ -322,7 +327,7 @@ button,input,select,textarea{font-family:inherit}
       <div class="logo-text" onclick="navigate('viewDashboard')">Readers<small>Interactive Book Builder</small></div>
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
         <span class="status-bar"><span class="status-dot" id="statusDot"></span><span id="statusText">Ready</span></span>
-        <button class="btn btn-ghost btn-mini" onclick="navigate('viewDashboard')" type="button">← Dashboard</button>
+        <button class="btn btn-ghost btn-mini" onclick="navigate('viewDashboard')" type="button">← Tablero Creador</button>
         <button class="btn btn-ghost btn-mini" id="btnBackToList" style="display:none" onclick="navigate('appContainer', 'List')" type="button">← My Readers</button>
       </div>
     </div>
@@ -730,7 +735,7 @@ function adminLogin() {
     document.getElementById('adminLoginModal').classList.remove('show');
     document.getElementById('adminPass').value = '';
     toast('Bienvenido a tu Tablero Creador');
-    navigate('appContainer', 'List');
+    navigate('viewCreatorHub');
   } else {
     toast('Clave incorrecta', 'error');
   }
